@@ -4,22 +4,24 @@ English · [中文](README.zh-CN.md)
 
 An 82-second New Year film that runs live in your browser. You fall from space into Kuala Lumpur, ride a dragon between the Twin Towers, and watch two dragons collide into 2027 at midnight.
 
-![Four moments from the film: the dive from space, the dragon ride, the collision at midnight, and the galaxy of wishes](docs/preview.webp)
+**[▶ Watch it live](https://happynewyear-2027-chewwj.vercel.app/)** (turn the sound on)
+
+[![Four moments from the film: the dive from space, the dragon ride, the collision at midnight, and the galaxy of wishes](docs/preview.webp)](https://happynewyear-2027-chewwj.vercel.app/)
 
 There is no video, no image and no library in it. It is one HTML file: raw WebGL2, about 140 KB of code, and a score synthesised from scratch.
 
 ## Watch it
 
-Download [`dist/index.html`](dist/index.html) and open it, with the sound on. It needs a browser with WebGL2.
+Open [the live version](https://happynewyear-2027-chewwj.vercel.app/), or download [`dist/index.html`](dist/index.html) and open it. It needs a browser with WebGL2.
 
-To put it online, upload the `dist` folder to any static host.
+To put your own copy online, upload the `dist` folder to any static host.
 
 ## Send it to someone
 
 Add a name to the link and it gets written in the sky:
 
 ```
-https://your-site.example/#to=Mum
+https://happynewyear-2027-chewwj.vercel.app/#to=Mum
 ```
 
 The end screen has a button that makes these links. The name sits after the `#`, so browsers never send it to the server.

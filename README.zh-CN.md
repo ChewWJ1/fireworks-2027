@@ -4,22 +4,24 @@
 
 一场 82 秒的跨年烟花，直接在浏览器里现场算出来。从太空俯冲进吉隆坡，骑着龙穿过双子塔，零点一到，两条龙对撞，炸出 2027。
 
-![四个画面：太空俯冲、骑龙穿塔、零点对撞、万愿星河](docs/preview.webp)
+**[▶ 点这里直接看](https://happynewyear-2027-chewwj.vercel.app/)**（记得开声音）
+
+[![四个画面：太空俯冲、骑龙穿塔、零点对撞、万愿星河](docs/preview.webp)](https://happynewyear-2027-chewwj.vercel.app/)
 
 没有影片，没有图片，没有用任何库。整个作品就是一个 HTML 文件：原生 WebGL2，大约 140 KB 代码，配乐也是用代码合成的。
 
 ## 怎么看
 
-下载 [`dist/index.html`](dist/index.html)，双击打开，记得开声音。浏览器需要支持 WebGL2。
+打开[在线版](https://happynewyear-2027-chewwj.vercel.app/)，或者下载 [`dist/index.html`](dist/index.html) 双击打开。浏览器需要支持 WebGL2。
 
-想放上网，把 `dist` 文件夹传到任何静态网站托管就可以。
+想放一份自己的上网，把 `dist` 文件夹传到任何静态网站托管就可以。
 
 ## 送给别人
 
 在链接后面加上名字，名字就会用烟花写在天上：
 
 ```
-https://你的网址/#to=妈妈
+https://happynewyear-2027-chewwj.vercel.app/#to=妈妈
 ```
 
 片尾有按钮可以直接生成这种链接。名字放在 `#` 后面，浏览器不会把它传给服务器。
