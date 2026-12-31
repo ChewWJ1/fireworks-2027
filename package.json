@@ -1,0 +1,12 @@
+{
+  "name": "fireworks-2027",
+  "version": "1.0.0",
+  "description": "A New Year fireworks film in one HTML file: raw WebGL2, no libraries, no images, no video.",
+  "license": "MIT",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node build.mjs",
+    "score": "node score.mjs"
+  }
+}

@@ -1,0 +1,408 @@
+<!doctype html>
+<html lang="zh-Hans">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <meta name="theme-color" content="#04050d" />
+    <title>新年快乐 2027</title>
+    <meta name="description" content="有人给你放了一场烟花。打开声音，点亮它。" />
+    <meta property="og:title" content="有人给你放了一场烟花" />
+    <meta property="og:description" content="打开声音，点亮它。新年快乐 2027。" />
+    <meta property="og:type" content="website" />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%2304050d'/><circle cx='16' cy='16' r='4' fill='%23ffb45e'/><g stroke='%23ffb45e' stroke-width='2' stroke-linecap='round'><path d='M16 4v4M16 24v4M4 16h4M24 16h4M7.5 7.5l3 3M21.500 21.500l3 3M7.500 24.500l3-3M21.500 10.500l3-3'/></g></svg>"
+    />
+    <style>
+      :root {
+        --ember: #ffb45e;
+        --paper: #f6ecdd;
+        --dim: rgba(246, 236, 221, 0.66);
+        --night: #04050d;
+        --serif: 'Songti SC', 'Noto Serif SC', 'Source Han Serif SC', 'STSong', Georgia, serif;
+        --sans: 'PingFang SC', 'Noto Sans SC', 'Microsoft YaHei', system-ui, sans-serif;
+        --mono: ui-monospace, 'SF Mono', Consolas, monospace;
+      }
+      * {
+        box-sizing: border-box;
+        margin: 0;
+      }
+      html,
+      body {
+        height: 100%;
+        background: var(--night);
+        color: var(--paper);
+        font-family: var(--sans);
+        overflow: hidden;
+        -webkit-tap-highlight-color: transparent;
+      }
+      [hidden] {
+        display: none !important;
+      }
+      #c {
+        position: fixed;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        display: block;
+        touch-action: manipulation;
+      }
+      button {
+        font: inherit;
+        color: inherit;
+        background: none;
+        border: 0;
+        cursor: pointer;
+      }
+      button:focus-visible,
+      input:focus-visible {
+        outline: 2px solid var(--ember);
+        outline-offset: 3px;
+      }
+      .layer {
+        position: fixed;
+        inset: 0;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        pointer-events: none;
+        opacity: 0;
+        visibility: hidden;
+        transition:
+          opacity 1s,
+          visibility 0s 1s;
+      }
+      #intro {
+        justify-content: space-between;
+        padding: max(9vh, env(safe-area-inset-top)) 24px calc(7vh + env(safe-area-inset-bottom));
+        opacity: 1;
+        visibility: visible;
+        background: linear-gradient(#04050d99, #04050d00 38%, #04050d00 55%, #04050db0);
+      }
+      .run #intro {
+        opacity: 0;
+        visibility: hidden;
+        transition:
+          opacity 0.9s 0.5s,
+          visibility 0s 1.4s;
+      }
+      #go {
+        transition:
+          transform 1.25s cubic-bezier(0.55, -0.1, 0.9, 0.55),
+          opacity 0.3s;
+      }
+      .run #go {
+        animation: none;
+        transform: translateY(-62vh) scale(0.05);
+      }
+      .run .head,
+      .run #wait {
+        opacity: 0;
+        transition: opacity 0.4s;
+      }
+      #term {
+        font: 13px/1.9 var(--mono);
+        color: var(--dim);
+        text-align: left;
+        min-height: 3.8em;
+        white-space: pre;
+      }
+      #who {
+        font: 600 clamp(38px, 10vw, 68px)/1.2 var(--serif);
+        letter-spacing: 0.04em;
+        margin-top: 14px;
+        text-wrap: balance;
+      }
+      #intro p {
+        font-size: 16px;
+        color: var(--dim);
+        margin-top: 12px;
+      }
+      .head,
+      .foot {
+        opacity: 0;
+        transform: translateY(8px);
+        transition:
+          opacity 1s,
+          transform 1s;
+      }
+      .ready .head,
+      .ready .foot {
+        opacity: 1;
+        transform: none;
+      }
+      .foot {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 20px;
+        pointer-events: none;
+      }
+      .ready .foot * {
+        pointer-events: auto;
+      }
+      #go {
+        width: 104px;
+        height: 104px;
+        border-radius: 50%;
+        font: 600 21px var(--serif);
+        letter-spacing: 0.12em;
+        text-indent: 0.12em;
+        color: #2a1403;
+        background: radial-gradient(circle at 50% 42%, #fff3dc, #ffc673 46%, #f08a2a);
+        box-shadow:
+          0 0 0 1px #ffd9a055,
+          0 0 46px #ff9a3c99,
+          0 0 120px #ff7a1a55;
+        animation: ember 2.6s ease-in-out infinite;
+      }
+      #go:active {
+        transform: scale(0.95);
+      }
+      #go:disabled {
+        opacity: 0.6;
+      }
+      @keyframes ember {
+        50% {
+          box-shadow:
+            0 0 0 1px #ffd9a055,
+            0 0 70px #ff9a3ccc,
+            0 0 170px #ff7a1a77;
+        }
+      }
+      #wait {
+        padding: 10px 18px;
+        font-size: 15px;
+        color: var(--paper);
+        border-bottom: 1px solid #ffb45e66;
+      }
+      #wait.on {
+        color: var(--ember);
+      }
+      #left {
+        font-family: var(--mono);
+        font-variant-numeric: tabular-nums;
+        margin-left: 10px;
+      }
+      #cap {
+        position: fixed;
+        left: 0;
+        right: 0;
+        bottom: calc(13vh + env(safe-area-inset-bottom));
+        text-align: center;
+        font: 500 clamp(20px, 5vw, 28px) var(--serif);
+        letter-spacing: 0.1em;
+        opacity: 0;
+        transition: opacity 0.8s;
+        pointer-events: none;
+        text-shadow:
+          0 0 24px #000,
+          0 1px 3px #000;
+      }
+      .run #cap.on {
+        opacity: 1;
+      }
+      #end {
+        justify-content: flex-end;
+        padding: 24px 24px calc(5vh + env(safe-area-inset-bottom));
+        background: linear-gradient(#04050d00 52%, #04050dc0);
+      }
+      .end #end {
+        opacity: 1;
+        visibility: visible;
+        transition:
+          opacity 2s 1s,
+          visibility 0s;
+      }
+      #end .from {
+        font: 500 clamp(24px, 6.4vw, 34px) var(--serif);
+        letter-spacing: 0.06em;
+      }
+      #end .note b {
+        font-weight: 600;
+        color: var(--ember);
+      }
+      #end .note {
+        font-size: 14px;
+        line-height: 1.8;
+        color: var(--dim);
+        margin-top: 8px;
+        max-width: 26em;
+      }
+      .acts {
+        display: flex;
+        gap: 12px;
+        margin-top: 20px;
+        flex-wrap: wrap;
+        justify-content: center;
+        pointer-events: auto;
+      }
+      .acts button,
+      .pri {
+        min-height: 46px;
+        padding: 0 20px;
+        border-radius: 23px;
+        font-size: 15px;
+        white-space: nowrap;
+        border: 1px solid #f6ecdd55;
+        background: #04050d66;
+      }
+      .acts .pri,
+      .pri {
+        background: var(--ember);
+        color: #2a1403;
+        border-color: var(--ember);
+        font-weight: 600;
+      }
+      #mute {
+        position: fixed;
+        right: calc(12px + env(safe-area-inset-right));
+        top: calc(10px + env(safe-area-inset-top));
+        padding: 10px;
+        font-size: 13px;
+        color: var(--dim);
+        opacity: 0;
+        pointer-events: none;
+        transition: opacity 0.6s;
+      }
+      .run #mute {
+        opacity: 1;
+        pointer-events: auto;
+      }
+      dialog {
+        margin: auto;
+        width: min(420px, calc(100vw - 24px));
+        max-height: calc(100dvh - 24px);
+        overflow-y: auto;
+        padding: 24px;
+        border: 1px solid #ffb45e44;
+        border-radius: 18px;
+        background: #0a0b17f2;
+        color: var(--paper);
+      }
+      dialog::backdrop {
+        background: #02030aa0;
+      }
+      dialog h2 {
+        font: 600 24px var(--serif);
+      }
+      label {
+        display: block;
+        font-size: 14px;
+        color: var(--dim);
+        margin-top: 16px;
+      }
+      input {
+        width: 100%;
+        height: 46px;
+        margin-top: 6px;
+        padding: 0 14px;
+        font: inherit;
+        font-size: 16px;
+        color: var(--paper);
+        background: #ffffff0d;
+        border: 1px solid #f6ecdd33;
+        border-radius: 10px;
+      }
+      .row {
+        display: flex;
+        gap: 10px;
+        margin-top: 20px;
+      }
+      .row button {
+        flex: 1;
+        min-height: 46px;
+        border-radius: 23px;
+        border: 1px solid #f6ecdd44;
+        font-size: 15px;
+      }
+      .row .pri {
+        border-color: var(--ember);
+      }
+      #ok {
+        min-height: 1.6em;
+        margin-top: 12px;
+        font-size: 14px;
+        color: var(--ember);
+        word-break: break-all;
+      }
+      #close {
+        position: absolute;
+        right: 12px;
+        top: 12px;
+        padding: 10px;
+        color: var(--dim);
+        font-size: 14px;
+      }
+      #nogl {
+        display: none;
+        position: fixed;
+        inset: 0;
+        place-content: center;
+        text-align: center;
+        padding: 32px;
+        font-size: 18px;
+        line-height: 1.8;
+      }
+      .nogl #nogl {
+        display: grid;
+      }
+      .nogl #intro {
+        display: none;
+      }
+      @media (prefers-reduced-motion: reduce) {
+        #go {
+          animation: none;
+        }
+      }
+      @media (max-height: 480px) {
+        #who {
+          font-size: 32px;
+        }
+        #go {
+          width: 76px;
+          height: 76px;
+        }
+        #intro {
+          padding-top: 16px;
+          padding-bottom: 16px;
+        }
+        .foot {
+          gap: 8px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <canvas id="c" aria-label="吉隆坡夜空的跨年烟花"></canvas>
+    <section class="layer" id="intro">
+      <div>
+        <pre id="term"></pre>
+        <div class="head">
+          <h1 id="who"></h1>
+          <p>有一场烟花等你点亮。记得开声音。</p>
+        </div>
+      </div>
+      <div class="foot">
+        <button id="go">点亮</button
+        ><button id="wait" hidden><span id="waitTxt">等到零点再放</span><span id="left"></span></button>
+      </div>
+    </section>
+    <div id="cap" aria-live="polite"></div>
+    <button id="mute">静音</button>
+    <section class="layer" id="end">
+      <p class="note"><b id="made"></b><br />没有影片，没有图片，每一颗火花都是现场算出来的。点一下夜空，再放一朵。</p>
+      <div class="acts"><button id="again">再看一次</button><button id="share" class="pri">做一份送人</button></div>
+    </section>
+    <dialog id="make">
+      <button id="close">关闭</button>
+      <h2>写给谁？</h2>
+      <label>名字会用烟花写在天上<input id="fTo" maxlength="10" placeholder="妈妈" autocomplete="off" /></label>
+      <div class="row"><button id="see">先看看</button><button id="copy" class="pri">复制链接</button></div>
+      <div id="ok" role="status"></div>
+    </dialog>
+    <div id="nogl">这个浏览器放不了烟花。<br />请复制链接，用 Chrome 或 Safari 打开。</div>
+    <!--SCRIPT-->
+  </body>
+</html>
